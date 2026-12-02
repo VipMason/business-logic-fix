@@ -29,7 +29,7 @@ Fix bugs by curing the root cause—not patching symptoms in one place—while r
 1. **Parse the fix scope**:
    - **Single bug / error / stack trace**: Reproduce or trace the exact failing call chain from UI entry -> API request -> Service/SQL -> DB response.
    - **Batch fix from a 7-column QA test draft**: Group `不通过` items by **root cause and module** (fixing shared root causes together rather than making fragmented edits), and work in small, reviewable batches (e.g., `P0` / one module at a time, confirming with the user between batches when fixing a large list).
-2. **Check optional project context**: Scan `docs/业务梳理/` or referenced artifact paths for `{topic}业务梳理.md` and `{topic}测试矩阵.md` to confirm approved definitions and trace IDs (`S/R/Q/T`).
+2. **Check optional project context**: Scan `{project-root}/business-docs/业务梳理/` and `{project-root}/business-docs/测试底稿/` (falling back to legacy `docs/业务梳理/` or user-referenced artifact paths) for `{topic}业务梳理.md`, `{topic}测试矩阵.md`, and 7-column QA drafts to confirm approved definitions and trace IDs (`S/R/Q/T`).
 3. **Locate root cause & sweep siblings**: Check [references/fix-checklist.md](./references/fix-checklist.md) for common defect families, inspect exact code paths, and search across other components/surfaces/endpoints for identical bugs (duplicate queries, mismatched field names, missing parameter wiring, parallel H5 implementations).
 
 ---
@@ -62,5 +62,5 @@ Before editing code:
    - Run the affected build/compile check (e.g., `mvn test-compile` / `npm run build`) to guarantee zero compile/bundle errors.
    - If local dev servers are already running (or the user asks), verify the live UI/API behavior via browser or targeted request against the QA environment (respecting all non-local/production safety boundaries).
 2. **Deliver a concise 5-column fix summary** (per [references/fix-checklist.md](./references/fix-checklist.md)):
-   - List each fixed item (`修复项/缺陷号 | 根因定位 | 改动文件 | 验证方式与结果 | 迁移/注意事项`).
+   - List each fixed item (`修复项/缺陷号 | 根因定位 | 改动文件 | 验证方式与结果 | 迁移/注意事项`) in chat; for batch/QA-draft fixes or whenever the user requests archival, also save it to `{project-root}/business-docs/修复记录/{topic}-修复记录.md` (creating `business-docs/修复记录/` if needed, honoring any user-specified destination).
    - When fixing items from a QA test draft or `{topic}测试矩阵.md`, explicitly list the defect/matrix IDs (`#N` / `Txx`) ready for `/business-logic-qa` **定向复测** (do **not** mark the matrix `通过` yourself until QA re-verifies in the target environment).

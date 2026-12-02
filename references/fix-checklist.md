@@ -17,7 +17,7 @@
 
 ## 2. Concise Fix Delivery Table
 
-Return this compact 5-column table after applying and verifying fixes:
+Return this compact 5-column table in chat after applying and verifying fixes. For batch/QA-draft fixes or when archival is requested, save it under `{project-root}/business-docs/修复记录/{topic}-修复记录.md`:
 
 ```markdown
 | 修复项 / 缺陷号 | 根因定位 | 改动文件 | 验证方式与结果 | 迁移 / 注意事项 |

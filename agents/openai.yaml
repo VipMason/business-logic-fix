@@ -1,4 +1,4 @@
 interface:
   display_name: "Business Logic Fix"
   short_description: "Diagnose root causes, sweep siblings, check rule ambiguity, and verify fixes with regression tests"
-  default_prompt: "Use $business-logic-fix to diagnose the root cause from this bug report, log, or QA draft, sweep sibling surfaces for the same pattern, pause before guessing unapproved business rules, and verify fixes with regression tests and builds."
+  default_prompt: "Use $business-logic-fix to diagnose the root cause from this bug report, log, or QA draft (checking business-docs/测试底稿/ and business-docs/业务梳理/ when present), sweep sibling surfaces for the same pattern, pause before guessing unapproved business rules, verify fixes with regression tests and builds, and archive batch summaries under business-docs/修复记录/."
